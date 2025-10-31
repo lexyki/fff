@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Смашна Валерія</title>
+    <style>
+        /* Основний скидання стилів та базові налаштування */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        /* Контейнер для всього резюме */
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Заголовок резюме */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .name-title {
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* Основний контент - використовуємо Grid для більш гнучкого розташування */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+        
+        /* Ліва колонка - особисті дані */
+        .personal-info {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #eaeaea;
+        }
+        
+        /* Права колонка - освіта та навички */
+        .education-skills {
+            padding: 30px;
+            background-color: white;
+        }
+        
+        /* Стилі для секцій */
+        section {
+            margin-bottom: 35px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        /* Стилі для списків */
+        ul {
+            list-style-type: none;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        
+        li:hover {
+            transform: translateX(5px);
+        }
+        
+        li:before {
+            content: "▸";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Стилі для контактної інформації */
+        .contact-details p {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            width: 20px;
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        /* Стилі для мов та хобі */
+        .languages-list, .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .languages-list li, .hobbies-list li {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .languages-list li:hover, .hobbies-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .languages-list li:before, .hobbies-list li:before {
+            display: none;
+        }
+        
+        /* Стилі для освіти */
+        .education-item {
+            margin-bottom: 20px;
+        }
+        
+        .degree {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .field {
+            color: #3498db;
+            font-size: 1.1rem;
+        }
+        
+        /* Стилі для курсів */
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .course-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            border-left: 4px solid #3498db;
+        }
+        
+        .course-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: #e8f4fc;
+        }
+        
+        /* Адаптивність для планшетів */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .personal-info {
+                border-right: none;
+                border-bottom: 1px solid #eaeaea;
+            }
+        }
+        
+        /* Адаптивність для мобільних пристроїв */
+        @media (max-width: 600px) {
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .personal-info, .education-skills {
+                padding: 20px;
+            }
+            
+            .courses-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Стилі для іконок (емодзі) */
+        .icon {
+            font-style: normal;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Основний контейнер резюме -->
+    <div class="resume-container">
+        <!-- Заголовок резюме -->
+        <header>
+            <div class="name-title">
+                <h1>Смашна Валерія</h1>
+                <p class="title">Спеціаліст з кібербезпеки</p>
+            </div>
+        </header>
+        
+        <!-- Основний контент резюме -->
+        <div class="main-content">
+            <!-- Ліва колонка - особисті дані -->
+            <aside class="personal-info">
+                <!-- Секція контактної інформації -->
+                <section class="contact-info">
+                    <h2><span class="icon">📱</span>Контактна інформація</h2>
+                    <div class="contact-details">
+                        <p><span class="icon">📍</span><strong>Адреса:</strong> вул. Кіото 19</p>
+                        <p><span class="icon">📞</span><strong>Телефон:</strong> +380630698229</p>
+                    </div>
+                </section>
+                
+                <!-- Секція мов -->
+                <section class="languages">
+                    <h2><span class="icon">🌐</span>Мови</h2>
+                    <ul class="languages-list">
+                        <li>Англійська</li>
+                        <li>Українська</li>
+                    </ul>
+                </section>
+                
+                <!-- Секція хобі -->
+                <section class="hobbies">
+                    <h2><span class="icon">🎨</span>Хобі</h2>
+                    <ul class="hobbies-list">
+                        <li>Монтаж відео</li>
+                        <li>Фотошоп</li>
+                    </ul>
+                </section>
+            </aside>
+            
+            <!-- Права колонка - освіта та навички -->
+            <main class="education-skills">
+                <!-- Секція освіти -->
+                <section class="education">
+                    <h2><span class="icon">🎓</span>Освіта</h2>
+                    <div class="education-item">
+                        <p class="degree">Бакалавр</p>
+                        <p class="field">Кібербезпека</p>
+                    </div>
+                </section>
+                
+                <!-- Секція курсів -->
+                <section class="courses">
+                    <h2><span class="icon">💻</span>Курси</h2>
+                    <div class="courses-list">
+                        <div class="course-item">Python</div>
+                        <div class="course-item">Java</div>
+                        <div class="course-item">C++</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
